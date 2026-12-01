@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, Header, Query
 from src.cache import write_allowed
 from src.enums import Role, RunState
 from src.errors import Problem
-from src.principal import current_user, require
+from src.principal import current_user, require, require_roles
 from src.schemas.runs import RunDetail, RunInput, RunItem
 from src.services import runs
 
@@ -30,11 +30,11 @@ def list_runs(
     state: RunState | None = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 30,
     offset: Annotated[int, Query(ge=0)] = 0,
-    _user=Depends(current_user),
+    _user=Depends(require_roles(Role.ANALYST, Role.REVIEWER, Role.READER)),
 ):
     return runs.list_runs(state, limit, offset)
 
 
 @router.get("/{run_id}", response_model=RunDetail)
-def detail(run_id: UUID, _user=Depends(current_user)):
+def detail(run_id: UUID, _user=Depends(require_roles(Role.ANALYST, Role.REVIEWER, Role.READER))):
     return runs.detail(run_id)

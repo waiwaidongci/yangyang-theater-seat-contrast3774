@@ -5,6 +5,7 @@ class Role(StrEnum):
     ANALYST = "analyst"
     REVIEWER = "reviewer"
     READER = "reader"
+    CONTRACTOR = "contractor"
 
 
 class RunState(StrEnum):

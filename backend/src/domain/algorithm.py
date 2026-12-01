@@ -59,7 +59,12 @@ def evaluate(rows, params):
             "zone_order": list(ZONES), "zone_counts": {zone: counts[zone] for zone in ZONES},
             "contrast_weights": {zone: dict(zip(CONTRASTS, map(number, coding[i]))) for i, zone in enumerate(ZONES)},
             "baseline_decay_seconds": number(baseline_decay),
-            "reference_clarity_by_zone": {zone: number(zone_baselines[INDEX[zone]]) for zone in observed_zones},
+            # F_z at the original reverberation baseline for every canonical
+            # seat zone, including zones with few or no registered probes.
+            "reference_clarity_by_zone": {
+                zone: number(zone_baselines[i]) for i, zone in enumerate(ZONES)
+            },
+            "observed_zones": list(observed_zones),
             "review_residual_db": number(review_gap), "minimum_zone_size": params.minimum_zone_size,
         },
         "records": records,

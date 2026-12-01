@@ -1,0 +1,1806 @@
+{
+  "checks": [
+    {
+      "name": "contractor account seeded",
+      "ok": true,
+      "username": "contractor"
+    },
+    {
+      "name": "contractor blocked from datasets list (/api/seat-speech-probes)",
+      "ok": true,
+      "status": 403
+    },
+    {
+      "name": "contractor blocked from runs list (/api/runs)",
+      "ok": true,
+      "status": 403
+    },
+    {
+      "name": "contractor blocked from audit (/api/audit)",
+      "ok": true,
+      "status": 403
+    },
+    {
+      "name": "contractor can list tables channel",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "unauthenticated table read rejected",
+      "ok": true
+    },
+    {
+      "name": "workflow advertises table_issuance contract",
+      "ok": true
+    },
+    {
+      "name": "demo run approved and gate eligible",
+      "ok": true,
+      "share": 1.0
+    },
+    {
+      "name": "contractor blocked from run detail/fit",
+      "ok": true,
+      "status": 403
+    },
+    {
+      "name": "contractor blocked from release artifact",
+      "ok": true,
+      "status": 403
+    },
+    {
+      "name": "reader still may read run summary",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "demo table issued",
+      "ok": true,
+      "status": 201,
+      "body": "{\"table_no\":1,\"table_code\":\"T-000001\",\"kind\":\"seat_zone_clarity_table\",\"issued_at\":\"2026-12-01T18:24:55.871109+00:00\",\"run_id\":\"2577facb-5901-467e-84c6-b4dc5ccf2b33\",\"dataset_id\":\"7ea6a650-d664-4b63-a62a-c18f352e3a03\",\"dataset_sha256\":\"44920943b5dc371294eb7928e83839cb7ddf4d1131df55d2927a13474be9f30a"
+    },
+    {
+      "name": "demo table number is 1",
+      "ok": true,
+      "no": 1
+    },
+    {
+      "name": "demo table not merged (all zones well measured)",
+      "ok": true
+    },
+    {
+      "name": "demo table hash verifies",
+      "ok": true
+    },
+    {
+      "name": "demo RB mean matches original fit",
+      "ok": true,
+      "got": -3.18863,
+      "expected": -3.18863
+    },
+    {
+      "name": "sparse counts as designed",
+      "ok": true,
+      "counts": {
+        "rear": 6,
+        "front": 40,
+        "center": 35,
+        "balcony": 3
+      }
+    },
+    {
+      "name": "sparse run gate eligible at min_size 3",
+      "ok": true
+    },
+    {
+      "name": "S T1 (partition P1) issued",
+      "ok": true,
+      "status": 201,
+      "body": "{\"table_no\":2,\"table_code\":\"T-000002\",\"kind\":\"seat_zone_clarity_table\",\"issued_at\":\"2026-12-01T18:24:55.884765+00:00\",\"run_id\":\"95b4f08d-58a9-4f34-a07c-50b6ffad0c56\",\"dataset_id\":\"68f08cdb-3c2d-40f2-99c7-388c77207ca4\",\"dataset_sha256\":\"28af9a993ef4ccbf6488604bdf06d7378017e1a175ffdfadfbf5c452afbdaa4a"
+    },
+    {
+      "name": "S T1 number 2",
+      "ok": true,
+      "no": 2
+    },
+    {
+      "name": "S T1 safe without merge",
+      "ok": true,
+      "privacy": {
+        "safe": true,
+        "merged": false,
+        "requested_group_count": 2,
+        "issued_group_count": 2,
+        "partition": [
+          0,
+          1
+        ],
+        "sensitive_zones": [
+          "rear",
+          "balcony"
+        ],
+        "identifiable_zones": [],
+        "history_table_nos": [],
+        "equation_rank": 2,
+        "candidates_evaluated": 2,
+        "withhold_reason": null
+      }
+    },
+    {
+      "name": "S T2 (cross partition P2) issued",
+      "ok": true,
+      "status": 201,
+      "body": "{\"table_no\":3,\"table_code\":\"T-000003\",\"kind\":\"seat_zone_clarity_table\",\"issued_at\":\"2026-12-01T18:24:55.888620+00:00\",\"run_id\":\"95b4f08d-58a9-4f34-a07c-50b6ffad0c56\",\"dataset_id\":\"68f08cdb-3c2d-40f2-99c7-388c77207ca4\",\"dataset_sha256\":\"28af9a993ef4ccbf6488604bdf06d7378017e1a175ffdfadfbf5c452afbdaa4a"
+    },
+    {
+      "name": "S T2 number 3 and pools T1",
+      "ok": true,
+      "hist": [
+        2
+      ]
+    },
+    {
+      "name": "S T3 singleton request triggers merge",
+      "ok": true,
+      "status": 201,
+      "body": "{\"table_no\":4,\"table_code\":\"T-000004\",\"kind\":\"seat_zone_clarity_table\",\"issued_at\":\"2026-12-01T18:24:55.892537+00:00\",\"run_id\":\"95b4f08d-58a9-4f34-a07c-50b6ffad0c56\",\"dataset_id\":\"68f08cdb-3c2d-40f2-99c7-388c77207ca4\",\"dataset_sha256\":\"28af9a993ef4ccbf6488604bdf06d7378017e1a175ffdfadfbf5c452afbdaa4a\",\"issuer\":{\"user_id\":\"b36c2152-b075-44d6-9637-3c052709af83\",\"username\":\"contractor\",\"role\":\"contrac"
+    },
+    {
+      "name": "S T3 number 4",
+      "ok": true,
+      "no": 4
+    },
+    {
+      "name": "S T3 max-safe coarsening under dense history is 2 groups [0,0,1,1]",
+      "ok": true,
+      "partition": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "S T3 groups are FC and rear+balcony",
+      "ok": true,
+      "groups": [
+        "{'center', 'front'}",
+        "{'balcony', 'rear'}"
+      ]
+    },
+    {
+      "name": "S T3 merged mean equals centered fit mean",
+      "ok": true,
+      "got": -3.100306
+    },
+    {
+      "name": "S T3 privacy says no sparse coordinate identifiable",
+      "ok": true,
+      "privacy": {
+        "safe": true,
+        "merged": true,
+        "requested_group_count": 4,
+        "issued_group_count": 2,
+        "partition": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "sensitive_zones": [
+          "rear",
+          "balcony"
+        ],
+        "identifiable_zones": [],
+        "history_table_nos": [
+          2,
+          3
+        ],
+        "equation_rank": 3,
+        "candidates_evaluated": 15,
+        "withhold_reason": null
+      }
+    },
+    {
+      "name": "S T3 hash verifies",
+      "ok": true
+    },
+    {
+      "name": "retry same key returns 200 replay",
+      "ok": true,
+      "status": 200,
+      "hdr": "true"
+    },
+    {
+      "name": "retry returns identical original table/number",
+      "ok": true
+    },
+    {
+      "name": "6 concurrent issuances all created",
+      "ok": true,
+      "statuses": [
+        201,
+        201,
+        201,
+        201,
+        201,
+        201
+      ]
+    },
+    {
+      "name": "concurrent numbers are distinct and sequential 5..10",
+      "ok": true,
+      "nos": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "name": "concurrent table 5 hash + readback by number/code",
+      "ok": true
+    },
+    {
+      "name": "concurrent table 5 history accounts for all earlier S tables",
+      "ok": true,
+      "hist": [
+        2,
+        3,
+        4
+      ],
+      "no": "5"
+    },
+    {
+      "name": "concurrent table 10 hash + readback by number/code",
+      "ok": true
+    },
+    {
+      "name": "concurrent table 10 history accounts for all earlier S tables",
+      "ok": true,
+      "hist": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "no": "10"
+    },
+    {
+      "name": "concurrent table 6 hash + readback by number/code",
+      "ok": true
+    },
+    {
+      "name": "concurrent table 6 history accounts for all earlier S tables",
+      "ok": true,
+      "hist": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "no": "6"
+    },
+    {
+      "name": "concurrent table 7 hash + readback by number/code",
+      "ok": true
+    },
+    {
+      "name": "concurrent table 7 history accounts for all earlier S tables",
+      "ok": true,
+      "hist": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "no": "7"
+    },
+    {
+      "name": "concurrent table 9 hash + readback by number/code",
+      "ok": true
+    },
+    {
+      "name": "concurrent table 9 history accounts for all earlier S tables",
+      "ok": true,
+      "hist": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "no": "9"
+    },
+    {
+      "name": "concurrent table 8 hash + readback by number/code",
+      "ok": true
+    },
+    {
+      "name": "concurrent table 8 history accounts for all earlier S tables",
+      "ok": true,
+      "hist": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "no": "8"
+    },
+    {
+      "name": "concurrent same-key retries all return table 4 replay",
+      "ok": true,
+      "retries": [
+        [
+          200,
+          "4",
+          "true"
+        ],
+        [
+          200,
+          "4",
+          "true"
+        ],
+        [
+          200,
+          "4",
+          "true"
+        ],
+        [
+          200,
+          "4",
+          "true"
+        ]
+      ]
+    },
+    {
+      "name": "S run has exactly 9 issued tables (3 + 6; retries no numbers)",
+      "ok": true,
+      "n": 9
+    },
+    {
+      "name": "W H1 issued",
+      "ok": true,
+      "status": 201,
+      "body": "{\"table_no\":11,\"table_code\":\"T-000011\",\"kind\":\"seat_zone_clarity_table\",\"issued_at\":\"2026-12-01T18:24:56.126236+00:00\",\"run_id\":\"2d4bc3b5-2789-474a-a4c7-d481b8463c51\",\"dataset_id\":\"68f08cdb-3c2d-40f2-"
+    },
+    {
+      "name": "W H2 issued",
+      "ok": true,
+      "status": 201,
+      "body": "{\"table_no\":12,\"table_code\":\"T-000012\",\"kind\":\"seat_zone_clarity_table\",\"issued_at\":\"2026-12-01T18:24:56.131131+00:00\",\"run_id\":\"2d4bc3b5-2789-474a-a4c7-d481b8463c51\",\"dataset_id\":\"68f08cdb-3c2d-40f2-"
+    },
+    {
+      "name": "W single front group after P1+P2 is withheld 409",
+      "ok": true,
+      "status": 409,
+      "body": "{\"code\":\"table_release_withheld\",\"detail\":\"Pooled tables can uniquely determine a sparse seat-zone gap even after merging every application group; no table number is issued.\",\"request_id\":\"42c24b1622d049cd9db18349ab5451d4\",\"details\":{\"run_id\":\"2d4bc3b5-2789-474a-a4c7-d481b8463c51\",\"secrecy_min_zone_size\":10,\"decision\":{\"safe\":false,\"merged\":true,\"requested_group_count\":1,\"issued_group_count\":0,\"partition\":[0],\"sensitive_zones\":[\"rear\",\"balcony\"],\"identifiable_zones\":[\"rear\",\"balcony\"],\"history_t"
+    },
+    {
+      "name": "W withhold reason all_merges_still_expose",
+      "ok": true,
+      "decision": {
+        "safe": false,
+        "merged": true,
+        "requested_group_count": 1,
+        "issued_group_count": 0,
+        "partition": [
+          0
+        ],
+        "sensitive_zones": [
+          "rear",
+          "balcony"
+        ],
+        "identifiable_zones": [
+          "rear",
+          "balcony"
+        ],
+        "history_table_nos": [
+          11,
+          12
+        ],
+        "equation_rank": 4,
+        "candidates_evaluated": 1,
+        "withhold_reason": "all_merges_still_expose_sparse_zone"
+      }
+    },
+    {
+      "name": "W withhold names rear+balcony identifiable",
+      "ok": true,
+      "ident": [
+        "rear",
+        "balcony"
+      ]
+    },
+    {
+      "name": "W run still has only the 2 history tables (withheld issued nothing)",
+      "ok": true,
+      "n": 2
+    },
+    {
+      "name": "unknown zone rejected 422",
+      "ok": true,
+      "status": 422,
+      "body": "{\"code\":\"invalid_table_application\",\"detail\":\"Unknown seat zone 'attic'; expected one of ['front', 'center', 'rear', 'balcony'].\",\"request_id\":\"a2c3e3124b184ed1a657ddc43f97162f\"}"
+    },
+    {
+      "name": "overlapping groups rejected 422",
+      "ok": true,
+      "status": 422,
+      "body": "{\"code\":\"invalid_table_application\",\"detail\":\"Zone 'rear' appears in more than one application group.\",\"request_id\":\"ff8c8c784d2c41a88b55a8d5cedb2d68\"}"
+    },
+    {
+      "name": "table on unapproved run rejected 409",
+      "ok": true,
+      "status": 409,
+      "body": "{\"code\":\"release_not_approved\",\"detail\":\"Table issuance requires reviewer approval.\",\"request_id\":\"dd132be468cb43769b9b00f66fec8698\"}"
+    },
+    {
+      "name": "legacy isolating history table inserted",
+      "ok": true,
+      "no": 13,
+      "code": "T-000013"
+    },
+    {
+      "name": "X request withheld because prior table already isolates sparse zone",
+      "ok": true,
+      "status": 409,
+      "body": "{\"code\":\"table_release_withheld\",\"detail\":\"Pooled tables can uniquely determine a sparse seat-zone gap even after merging every application group; no table number is issued.\",\"request_id\":\"2e9a4213c7054beeb2bb20f1ae393739\",\"details\":{\"run_id\":\"246ec10d-c24d-4eee-9e82-2988257ddffc\",\"secrecy_min_zone_size\":10,\"decision\":{\"safe\":false,\"merged\":true,\"requested_group_count\":1,\"issued_group_count\":0,\"partition\":[0],\"sensitive_zones\":[\"rear\",\"balcony\"],\"identifiable_zones\":[\"rear\"],\"history_table_nos\":"
+    },
+    {
+      "name": "X run has only the legacy table (withheld issued nothing)",
+      "ok": true,
+      "n": 1
+    },
+    {
+      "name": "M singleton request on fresh history issued",
+      "ok": true,
+      "status": 201,
+      "body": "{\"table_no\":14,\"table_code\":\"T-000014\",\"kind\":\"seat_zone_clarity_table\",\"issued_at\":\"2026-12-01T18:24:56.173163+00:00\",\"run_id\":\"659bd309-051c-4c2f-8c6f-29209e89f98d\",\"dataset_id\":\"68f08cdb-3c2d-40f2-99c7-388c77207ca4\",\"dataset_sha256\":\"28af9a993ef4ccbf6488604bdf06d7378017e1a175ffdfadfbf5c452afbdaa4a\",\"issuer\":{\"user_id\":\"b36c2152-b075-44d6-9637-3c052709af83\",\"username\":\"contractor\",\"role\":\"contra"
+    },
+    {
+      "name": "M chooses the max-safe 3-group coarsening [0,1,2,2]",
+      "ok": true,
+      "partition": [
+        0,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "M keeps healthy singleton groups and merges sparse pair",
+      "ok": true,
+      "groups": [
+        {
+          "code": "F",
+          "source_codes": [
+            "F"
+          ],
+          "zones": [
+            "front"
+          ],
+          "mean_gap_db": 4.805433
+        },
+        {
+          "code": "C",
+          "source_codes": [
+            "C"
+          ],
+          "zones": [
+            "center"
+          ],
+          "mean_gap_db": 1.395178
+        },
+        {
+          "code": "R__B",
+          "source_codes": [
+            "R",
+            "B"
+          ],
+          "zones": [
+            "rear",
+            "balcony"
+          ],
+          "mean_gap_db": -3.100306
+        }
+      ]
+    },
+    {
+      "name": "M privacy safe with no identifiable sparse zone",
+      "ok": true,
+      "privacy": {
+        "safe": true,
+        "merged": true,
+        "requested_group_count": 4,
+        "issued_group_count": 3,
+        "partition": [
+          0,
+          1,
+          2,
+          2
+        ],
+        "sensitive_zones": [
+          "rear",
+          "balcony"
+        ],
+        "identifiable_zones": [],
+        "history_table_nos": [],
+        "equation_rank": 3,
+        "candidates_evaluated": 15,
+        "withhold_reason": null
+      }
+    },
+    {
+      "name": "M readback by number is identical",
+      "ok": true
+    },
+    {
+      "name": "audit records table.issued and table.withheld",
+      "ok": true,
+      "issued": 13,
+      "withheld": 2
+    }
+  ],
+  "tables": [
+    {
+      "table_no": 1,
+      "table_code": "T-000001",
+      "kind": "seat_zone_clarity_table",
+      "issued_at": "2026-12-01T18:24:55.871109+00:00",
+      "run_id": "2577facb-5901-467e-84c6-b4dc5ccf2b33",
+      "dataset_id": "7ea6a650-d664-4b63-a62a-c18f352e3a03",
+      "dataset_sha256": "44920943b5dc371294eb7928e83839cb7ddf4d1131df55d2927a13474be9f30a",
+      "issuer": {
+        "user_id": "b36c2152-b075-44d6-9637-3c052709af83",
+        "username": "contractor",
+        "role": "contractor"
+      },
+      "secrecy_min_zone_size": 8,
+      "quantity": "zone_fit_at_reverberation_baseline_minus_equal_weight_zone_mean_db",
+      "zone_order": [
+        "front",
+        "center",
+        "rear",
+        "balcony"
+      ],
+      "application_groups": [
+        {
+          "code": "FC",
+          "zones": [
+            "front",
+            "center"
+          ]
+        },
+        {
+          "code": "RB",
+          "zones": [
+            "rear",
+            "balcony"
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "code": "FC",
+          "source_codes": [
+            "FC"
+          ],
+          "zones": [
+            "front",
+            "center"
+          ],
+          "mean_gap_db": 3.18863
+        },
+        {
+          "code": "RB",
+          "source_codes": [
+            "RB"
+          ],
+          "zones": [
+            "rear",
+            "balcony"
+          ],
+          "mean_gap_db": -3.18863
+        }
+      ],
+      "merge": {
+        "merged": false,
+        "requested_group_count": 2,
+        "issued_group_count": 2,
+        "partition": [
+          0,
+          1
+        ]
+      },
+      "privacy": {
+        "safe": true,
+        "merged": false,
+        "requested_group_count": 2,
+        "issued_group_count": 2,
+        "partition": [
+          0,
+          1
+        ],
+        "sensitive_zones": [],
+        "identifiable_zones": [],
+        "history_table_nos": [],
+        "equation_rank": 2,
+        "candidates_evaluated": 2,
+        "withhold_reason": null
+      },
+      "table_sha256": "04b6e4480beeb74e0571b97bea05b152af03227452968dd1f9b95faea3592c1e"
+    },
+    {
+      "table_no": 2,
+      "table_code": "T-000002",
+      "kind": "seat_zone_clarity_table",
+      "issued_at": "2026-12-01T18:24:55.884765+00:00",
+      "run_id": "95b4f08d-58a9-4f34-a07c-50b6ffad0c56",
+      "dataset_id": "68f08cdb-3c2d-40f2-99c7-388c77207ca4",
+      "dataset_sha256": "28af9a993ef4ccbf6488604bdf06d7378017e1a175ffdfadfbf5c452afbdaa4a",
+      "issuer": {
+        "user_id": "b36c2152-b075-44d6-9637-3c052709af83",
+        "username": "contractor",
+        "role": "contractor"
+      },
+      "secrecy_min_zone_size": 10,
+      "quantity": "zone_fit_at_reverberation_baseline_minus_equal_weight_zone_mean_db",
+      "zone_order": [
+        "front",
+        "center",
+        "rear",
+        "balcony"
+      ],
+      "application_groups": [
+        {
+          "code": "FC",
+          "zones": [
+            "front",
+            "center"
+          ]
+        },
+        {
+          "code": "RB",
+          "zones": [
+            "rear",
+            "balcony"
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "code": "FC",
+          "source_codes": [
+            "FC"
+          ],
+          "zones": [
+            "front",
+            "center"
+          ],
+          "mean_gap_db": 3.100306
+        },
+        {
+          "code": "RB",
+          "source_codes": [
+            "RB"
+          ],
+          "zones": [
+            "rear",
+            "balcony"
+          ],
+          "mean_gap_db": -3.100306
+        }
+      ],
+      "merge": {
+        "merged": false,
+        "requested_group_count": 2,
+        "issued_group_count": 2,
+        "partition": [
+          0,
+          1
+        ]
+      },
+      "privacy": {
+        "safe": true,
+        "merged": false,
+        "requested_group_count": 2,
+        "issued_group_count": 2,
+        "partition": [
+          0,
+          1
+        ],
+        "sensitive_zones": [
+          "rear",
+          "balcony"
+        ],
+        "identifiable_zones": [],
+        "history_table_nos": [],
+        "equation_rank": 2,
+        "candidates_evaluated": 2,
+        "withhold_reason": null
+      },
+      "table_sha256": "8133b568b759710cc8fcc2ccef8481ed766b700bc2e44b23a3ead32fb208814f"
+    },
+    {
+      "table_no": 3,
+      "table_code": "T-000003",
+      "kind": "seat_zone_clarity_table",
+      "issued_at": "2026-12-01T18:24:55.888620+00:00",
+      "run_id": "95b4f08d-58a9-4f34-a07c-50b6ffad0c56",
+      "dataset_id": "68f08cdb-3c2d-40f2-99c7-388c77207ca4",
+      "dataset_sha256": "28af9a993ef4ccbf6488604bdf06d7378017e1a175ffdfadfbf5c452afbdaa4a",
+      "issuer": {
+        "user_id": "b36c2152-b075-44d6-9637-3c052709af83",
+        "username": "contractor",
+        "role": "contractor"
+      },
+      "secrecy_min_zone_size": 10,
+      "quantity": "zone_fit_at_reverberation_baseline_minus_equal_weight_zone_mean_db",
+      "zone_order": [
+        "front",
+        "center",
+        "rear",
+        "balcony"
+      ],
+      "application_groups": [
+        {
+          "code": "FR",
+          "zones": [
+            "front",
+            "rear"
+          ]
+        },
+        {
+          "code": "CB",
+          "zones": [
+            "center",
+            "balcony"
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "code": "FR",
+          "source_codes": [
+            "FR"
+          ],
+          "zones": [
+            "front",
+            "rear"
+          ],
+          "mean_gap_db": 1.658951
+        },
+        {
+          "code": "CB",
+          "source_codes": [
+            "CB"
+          ],
+          "zones": [
+            "center",
+            "balcony"
+          ],
+          "mean_gap_db": -1.658952
+        }
+      ],
+      "merge": {
+        "merged": false,
+        "requested_group_count": 2,
+        "issued_group_count": 2,
+        "partition": [
+          0,
+          1
+        ]
+      },
+      "privacy": {
+        "safe": true,
+        "merged": false,
+        "requested_group_count": 2,
+        "issued_group_count": 2,
+        "partition": [
+          0,
+          1
+        ],
+        "sensitive_zones": [
+          "rear",
+          "balcony"
+        ],
+        "identifiable_zones": [],
+        "history_table_nos": [
+          2
+        ],
+        "equation_rank": 3,
+        "candidates_evaluated": 2,
+        "withhold_reason": null
+      },
+      "table_sha256": "03cd3d0b36d2018e5001d4d1e1c271c3e31fb2bce9449d4f68fd44940324cde5"
+    },
+    {
+      "table_no": 4,
+      "table_code": "T-000004",
+      "kind": "seat_zone_clarity_table",
+      "issued_at": "2026-12-01T18:24:55.892537+00:00",
+      "run_id": "95b4f08d-58a9-4f34-a07c-50b6ffad0c56",
+      "dataset_id": "68f08cdb-3c2d-40f2-99c7-388c77207ca4",
+      "dataset_sha256": "28af9a993ef4ccbf6488604bdf06d7378017e1a175ffdfadfbf5c452afbdaa4a",
+      "issuer": {
+        "user_id": "b36c2152-b075-44d6-9637-3c052709af83",
+        "username": "contractor",
+        "role": "contractor"
+      },
+      "secrecy_min_zone_size": 10,
+      "quantity": "zone_fit_at_reverberation_baseline_minus_equal_weight_zone_mean_db",
+      "zone_order": [
+        "front",
+        "center",
+        "rear",
+        "balcony"
+      ],
+      "application_groups": [
+        {
+          "code": "F",
+          "zones": [
+            "front"
+          ]
+        },
+        {
+          "code": "C",
+          "zones": [
+            "center"
+          ]
+        },
+        {
+          "code": "R",
+          "zones": [
+            "rear"
+          ]
+        },
+        {
+          "code": "B",
+          "zones": [
+            "balcony"
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "code": "F__C",
+          "source_codes": [
+            "F",
+            "C"
+          ],
+          "zones": [
+            "front",
+            "center"
+          ],
+          "mean_gap_db": 3.100306
+        },
+        {
+          "code": "R__B",
+          "source_codes": [
+            "R",
+            "B"
+          ],
+          "zones": [
+            "rear",
+            "balcony"
+          ],
+          "mean_gap_db": -3.100306
+        }
+      ],
+      "merge": {
+        "merged": true,
+        "requested_group_count": 4,
+        "issued_group_count": 2,
+        "partition": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "privacy": {
+        "safe": true,
+        "merged": true,
+        "requested_group_count": 4,
+        "issued_group_count": 2,
+        "partition": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "sensitive_zones": [
+          "rear",
+          "balcony"
+        ],
+        "identifiable_zones": [],
+        "history_table_nos": [
+          2,
+          3
+        ],
+        "equation_rank": 3,
+        "candidates_evaluated": 15,
+        "withhold_reason": null
+      },
+      "table_sha256": "e1cc1ba5a4d244c8f9f064b01c3bd189a983d1631b9e7be7ec2f888799fba730"
+    },
+    {
+      "table_no": 5,
+      "table_code": "T-000005",
+      "kind": "seat_zone_clarity_table",
+      "issued_at": "2026-12-01T18:24:56.018642+00:00",
+      "run_id": "95b4f08d-58a9-4f34-a07c-50b6ffad0c56",
+      "dataset_id": "68f08cdb-3c2d-40f2-99c7-388c77207ca4",
+      "dataset_sha256": "28af9a993ef4ccbf6488604bdf06d7378017e1a175ffdfadfbf5c452afbdaa4a",
+      "issuer": {
+        "user_id": "b36c2152-b075-44d6-9637-3c052709af83",
+        "username": "contractor",
+        "role": "contractor"
+      },
+      "secrecy_min_zone_size": 10,
+      "quantity": "zone_fit_at_reverberation_baseline_minus_equal_weight_zone_mean_db",
+      "zone_order": [
+        "front",
+        "center",
+        "rear",
+        "balcony"
+      ],
+      "application_groups": [
+        {
+          "code": "ALL",
+          "zones": [
+            "front",
+            "center",
+            "rear",
+            "balcony"
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "code": "ALL",
+          "source_codes": [
+            "ALL"
+          ],
+          "zones": [
+            "front",
+            "center",
+            "rear",
+            "balcony"
+          ],
+          "mean_gap_db": 0.0
+        }
+      ],
+      "merge": {
+        "merged": false,
+        "requested_group_count": 1,
+        "issued_group_count": 1,
+        "partition": [
+          0
+        ]
+      },
+      "privacy": {
+        "safe": true,
+        "merged": false,
+        "requested_group_count": 1,
+        "issued_group_count": 1,
+        "partition": [
+          0
+        ],
+        "sensitive_zones": [
+          "rear",
+          "balcony"
+        ],
+        "identifiable_zones": [],
+        "history_table_nos": [
+          2,
+          3,
+          4
+        ],
+        "equation_rank": 3,
+        "candidates_evaluated": 1,
+        "withhold_reason": null
+      },
+      "table_sha256": "ef3e62c83ba940d6ee1d76081fff3171dabc457e941d6f146ddfcf1fd5c6dd99"
+    },
+    {
+      "table_no": 10,
+      "table_code": "T-000010",
+      "kind": "seat_zone_clarity_table",
+      "issued_at": "2026-12-01T18:24:56.040560+00:00",
+      "run_id": "95b4f08d-58a9-4f34-a07c-50b6ffad0c56",
+      "dataset_id": "68f08cdb-3c2d-40f2-99c7-388c77207ca4",
+      "dataset_sha256": "28af9a993ef4ccbf6488604bdf06d7378017e1a175ffdfadfbf5c452afbdaa4a",
+      "issuer": {
+        "user_id": "b36c2152-b075-44d6-9637-3c052709af83",
+        "username": "contractor",
+        "role": "contractor"
+      },
+      "secrecy_min_zone_size": 10,
+      "quantity": "zone_fit_at_reverberation_baseline_minus_equal_weight_zone_mean_db",
+      "zone_order": [
+        "front",
+        "center",
+        "rear",
+        "balcony"
+      ],
+      "application_groups": [
+        {
+          "code": "ALL",
+          "zones": [
+            "front",
+            "center",
+            "rear",
+            "balcony"
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "code": "ALL",
+          "source_codes": [
+            "ALL"
+          ],
+          "zones": [
+            "front",
+            "center",
+            "rear",
+            "balcony"
+          ],
+          "mean_gap_db": 0.0
+        }
+      ],
+      "merge": {
+        "merged": false,
+        "requested_group_count": 1,
+        "issued_group_count": 1,
+        "partition": [
+          0
+        ]
+      },
+      "privacy": {
+        "safe": true,
+        "merged": false,
+        "requested_group_count": 1,
+        "issued_group_count": 1,
+        "partition": [
+          0
+        ],
+        "sensitive_zones": [
+          "rear",
+          "balcony"
+        ],
+        "identifiable_zones": [],
+        "history_table_nos": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "equation_rank": 3,
+        "candidates_evaluated": 1,
+        "withhold_reason": null
+      },
+      "table_sha256": "aa316700af1e96ddfe1380f541a3a37effb39db5b45413c28d25a767eb7bbf99"
+    },
+    {
+      "table_no": 6,
+      "table_code": "T-000006",
+      "kind": "seat_zone_clarity_table",
+      "issued_at": "2026-12-01T18:24:56.031407+00:00",
+      "run_id": "95b4f08d-58a9-4f34-a07c-50b6ffad0c56",
+      "dataset_id": "68f08cdb-3c2d-40f2-99c7-388c77207ca4",
+      "dataset_sha256": "28af9a993ef4ccbf6488604bdf06d7378017e1a175ffdfadfbf5c452afbdaa4a",
+      "issuer": {
+        "user_id": "b36c2152-b075-44d6-9637-3c052709af83",
+        "username": "contractor",
+        "role": "contractor"
+      },
+      "secrecy_min_zone_size": 10,
+      "quantity": "zone_fit_at_reverberation_baseline_minus_equal_weight_zone_mean_db",
+      "zone_order": [
+        "front",
+        "center",
+        "rear",
+        "balcony"
+      ],
+      "application_groups": [
+        {
+          "code": "ALL",
+          "zones": [
+            "front",
+            "center",
+            "rear",
+            "balcony"
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "code": "ALL",
+          "source_codes": [
+            "ALL"
+          ],
+          "zones": [
+            "front",
+            "center",
+            "rear",
+            "balcony"
+          ],
+          "mean_gap_db": 0.0
+        }
+      ],
+      "merge": {
+        "merged": false,
+        "requested_group_count": 1,
+        "issued_group_count": 1,
+        "partition": [
+          0
+        ]
+      },
+      "privacy": {
+        "safe": true,
+        "merged": false,
+        "requested_group_count": 1,
+        "issued_group_count": 1,
+        "partition": [
+          0
+        ],
+        "sensitive_zones": [
+          "rear",
+          "balcony"
+        ],
+        "identifiable_zones": [],
+        "history_table_nos": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "equation_rank": 3,
+        "candidates_evaluated": 1,
+        "withhold_reason": null
+      },
+      "table_sha256": "49c9c025b7ba6ef669a61005b2001be448879010b35b060b1334ee5b2e1961b1"
+    },
+    {
+      "table_no": 7,
+      "table_code": "T-000007",
+      "kind": "seat_zone_clarity_table",
+      "issued_at": "2026-12-01T18:24:56.037950+00:00",
+      "run_id": "95b4f08d-58a9-4f34-a07c-50b6ffad0c56",
+      "dataset_id": "68f08cdb-3c2d-40f2-99c7-388c77207ca4",
+      "dataset_sha256": "28af9a993ef4ccbf6488604bdf06d7378017e1a175ffdfadfbf5c452afbdaa4a",
+      "issuer": {
+        "user_id": "b36c2152-b075-44d6-9637-3c052709af83",
+        "username": "contractor",
+        "role": "contractor"
+      },
+      "secrecy_min_zone_size": 10,
+      "quantity": "zone_fit_at_reverberation_baseline_minus_equal_weight_zone_mean_db",
+      "zone_order": [
+        "front",
+        "center",
+        "rear",
+        "balcony"
+      ],
+      "application_groups": [
+        {
+          "code": "ALL",
+          "zones": [
+            "front",
+            "center",
+            "rear",
+            "balcony"
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "code": "ALL",
+          "source_codes": [
+            "ALL"
+          ],
+          "zones": [
+            "front",
+            "center",
+            "rear",
+            "balcony"
+          ],
+          "mean_gap_db": 0.0
+        }
+      ],
+      "merge": {
+        "merged": false,
+        "requested_group_count": 1,
+        "issued_group_count": 1,
+        "partition": [
+          0
+        ]
+      },
+      "privacy": {
+        "safe": true,
+        "merged": false,
+        "requested_group_count": 1,
+        "issued_group_count": 1,
+        "partition": [
+          0
+        ],
+        "sensitive_zones": [
+          "rear",
+          "balcony"
+        ],
+        "identifiable_zones": [],
+        "history_table_nos": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "equation_rank": 3,
+        "candidates_evaluated": 1,
+        "withhold_reason": null
+      },
+      "table_sha256": "802cd9be5c4f8c713d065a257eb7dd8583893e42c0b72506080eabcb478b2ed4"
+    },
+    {
+      "table_no": 9,
+      "table_code": "T-000009",
+      "kind": "seat_zone_clarity_table",
+      "issued_at": "2026-12-01T18:24:56.039425+00:00",
+      "run_id": "95b4f08d-58a9-4f34-a07c-50b6ffad0c56",
+      "dataset_id": "68f08cdb-3c2d-40f2-99c7-388c77207ca4",
+      "dataset_sha256": "28af9a993ef4ccbf6488604bdf06d7378017e1a175ffdfadfbf5c452afbdaa4a",
+      "issuer": {
+        "user_id": "b36c2152-b075-44d6-9637-3c052709af83",
+        "username": "contractor",
+        "role": "contractor"
+      },
+      "secrecy_min_zone_size": 10,
+      "quantity": "zone_fit_at_reverberation_baseline_minus_equal_weight_zone_mean_db",
+      "zone_order": [
+        "front",
+        "center",
+        "rear",
+        "balcony"
+      ],
+      "application_groups": [
+        {
+          "code": "ALL",
+          "zones": [
+            "front",
+            "center",
+            "rear",
+            "balcony"
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "code": "ALL",
+          "source_codes": [
+            "ALL"
+          ],
+          "zones": [
+            "front",
+            "center",
+            "rear",
+            "balcony"
+          ],
+          "mean_gap_db": 0.0
+        }
+      ],
+      "merge": {
+        "merged": false,
+        "requested_group_count": 1,
+        "issued_group_count": 1,
+        "partition": [
+          0
+        ]
+      },
+      "privacy": {
+        "safe": true,
+        "merged": false,
+        "requested_group_count": 1,
+        "issued_group_count": 1,
+        "partition": [
+          0
+        ],
+        "sensitive_zones": [
+          "rear",
+          "balcony"
+        ],
+        "identifiable_zones": [],
+        "history_table_nos": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "equation_rank": 3,
+        "candidates_evaluated": 1,
+        "withhold_reason": null
+      },
+      "table_sha256": "137cefb95bf7db3d5bb0fcd963b12d7c94a81d3d81c9db2cb278aa3e80b9cd93"
+    },
+    {
+      "table_no": 8,
+      "table_code": "T-000008",
+      "kind": "seat_zone_clarity_table",
+      "issued_at": "2026-12-01T18:24:56.039044+00:00",
+      "run_id": "95b4f08d-58a9-4f34-a07c-50b6ffad0c56",
+      "dataset_id": "68f08cdb-3c2d-40f2-99c7-388c77207ca4",
+      "dataset_sha256": "28af9a993ef4ccbf6488604bdf06d7378017e1a175ffdfadfbf5c452afbdaa4a",
+      "issuer": {
+        "user_id": "b36c2152-b075-44d6-9637-3c052709af83",
+        "username": "contractor",
+        "role": "contractor"
+      },
+      "secrecy_min_zone_size": 10,
+      "quantity": "zone_fit_at_reverberation_baseline_minus_equal_weight_zone_mean_db",
+      "zone_order": [
+        "front",
+        "center",
+        "rear",
+        "balcony"
+      ],
+      "application_groups": [
+        {
+          "code": "ALL",
+          "zones": [
+            "front",
+            "center",
+            "rear",
+            "balcony"
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "code": "ALL",
+          "source_codes": [
+            "ALL"
+          ],
+          "zones": [
+            "front",
+            "center",
+            "rear",
+            "balcony"
+          ],
+          "mean_gap_db": 0.0
+        }
+      ],
+      "merge": {
+        "merged": false,
+        "requested_group_count": 1,
+        "issued_group_count": 1,
+        "partition": [
+          0
+        ]
+      },
+      "privacy": {
+        "safe": true,
+        "merged": false,
+        "requested_group_count": 1,
+        "issued_group_count": 1,
+        "partition": [
+          0
+        ],
+        "sensitive_zones": [
+          "rear",
+          "balcony"
+        ],
+        "identifiable_zones": [],
+        "history_table_nos": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "equation_rank": 3,
+        "candidates_evaluated": 1,
+        "withhold_reason": null
+      },
+      "table_sha256": "c5e158b94de60316689693410754acd9e7700a92b5e6f64d369c908e597df952"
+    },
+    {
+      "table_no": 11,
+      "table_code": "T-000011",
+      "kind": "seat_zone_clarity_table",
+      "issued_at": "2026-12-01T18:24:56.126236+00:00",
+      "run_id": "2d4bc3b5-2789-474a-a4c7-d481b8463c51",
+      "dataset_id": "68f08cdb-3c2d-40f2-99c7-388c77207ca4",
+      "dataset_sha256": "28af9a993ef4ccbf6488604bdf06d7378017e1a175ffdfadfbf5c452afbdaa4a",
+      "issuer": {
+        "user_id": "b36c2152-b075-44d6-9637-3c052709af83",
+        "username": "contractor",
+        "role": "contractor"
+      },
+      "secrecy_min_zone_size": 10,
+      "quantity": "zone_fit_at_reverberation_baseline_minus_equal_weight_zone_mean_db",
+      "zone_order": [
+        "front",
+        "center",
+        "rear",
+        "balcony"
+      ],
+      "application_groups": [
+        {
+          "code": "FC",
+          "zones": [
+            "front",
+            "center"
+          ]
+        },
+        {
+          "code": "RB",
+          "zones": [
+            "rear",
+            "balcony"
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "code": "FC",
+          "source_codes": [
+            "FC"
+          ],
+          "zones": [
+            "front",
+            "center"
+          ],
+          "mean_gap_db": 3.100306
+        },
+        {
+          "code": "RB",
+          "source_codes": [
+            "RB"
+          ],
+          "zones": [
+            "rear",
+            "balcony"
+          ],
+          "mean_gap_db": -3.100306
+        }
+      ],
+      "merge": {
+        "merged": false,
+        "requested_group_count": 2,
+        "issued_group_count": 2,
+        "partition": [
+          0,
+          1
+        ]
+      },
+      "privacy": {
+        "safe": true,
+        "merged": false,
+        "requested_group_count": 2,
+        "issued_group_count": 2,
+        "partition": [
+          0,
+          1
+        ],
+        "sensitive_zones": [
+          "rear",
+          "balcony"
+        ],
+        "identifiable_zones": [],
+        "history_table_nos": [],
+        "equation_rank": 2,
+        "candidates_evaluated": 2,
+        "withhold_reason": null
+      },
+      "table_sha256": "ddfce442f23ce6b2bc2269c3b2af3566507380f0a12de9b6c0e4fe7f12152512"
+    },
+    {
+      "table_no": 12,
+      "table_code": "T-000012",
+      "kind": "seat_zone_clarity_table",
+      "issued_at": "2026-12-01T18:24:56.131131+00:00",
+      "run_id": "2d4bc3b5-2789-474a-a4c7-d481b8463c51",
+      "dataset_id": "68f08cdb-3c2d-40f2-99c7-388c77207ca4",
+      "dataset_sha256": "28af9a993ef4ccbf6488604bdf06d7378017e1a175ffdfadfbf5c452afbdaa4a",
+      "issuer": {
+        "user_id": "b36c2152-b075-44d6-9637-3c052709af83",
+        "username": "contractor",
+        "role": "contractor"
+      },
+      "secrecy_min_zone_size": 10,
+      "quantity": "zone_fit_at_reverberation_baseline_minus_equal_weight_zone_mean_db",
+      "zone_order": [
+        "front",
+        "center",
+        "rear",
+        "balcony"
+      ],
+      "application_groups": [
+        {
+          "code": "FR",
+          "zones": [
+            "front",
+            "rear"
+          ]
+        },
+        {
+          "code": "CB",
+          "zones": [
+            "center",
+            "balcony"
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "code": "FR",
+          "source_codes": [
+            "FR"
+          ],
+          "zones": [
+            "front",
+            "rear"
+          ],
+          "mean_gap_db": 1.658951
+        },
+        {
+          "code": "CB",
+          "source_codes": [
+            "CB"
+          ],
+          "zones": [
+            "center",
+            "balcony"
+          ],
+          "mean_gap_db": -1.658952
+        }
+      ],
+      "merge": {
+        "merged": false,
+        "requested_group_count": 2,
+        "issued_group_count": 2,
+        "partition": [
+          0,
+          1
+        ]
+      },
+      "privacy": {
+        "safe": true,
+        "merged": false,
+        "requested_group_count": 2,
+        "issued_group_count": 2,
+        "partition": [
+          0,
+          1
+        ],
+        "sensitive_zones": [
+          "rear",
+          "balcony"
+        ],
+        "identifiable_zones": [],
+        "history_table_nos": [
+          11
+        ],
+        "equation_rank": 3,
+        "candidates_evaluated": 2,
+        "withhold_reason": null
+      },
+      "table_sha256": "cc6a36458f19c269260dcbdb07559378060a809d7fc89475db82226cff42287a"
+    },
+    {
+      "table_no": 14,
+      "table_code": "T-000014",
+      "kind": "seat_zone_clarity_table",
+      "issued_at": "2026-12-01T18:24:56.173163+00:00",
+      "run_id": "659bd309-051c-4c2f-8c6f-29209e89f98d",
+      "dataset_id": "68f08cdb-3c2d-40f2-99c7-388c77207ca4",
+      "dataset_sha256": "28af9a993ef4ccbf6488604bdf06d7378017e1a175ffdfadfbf5c452afbdaa4a",
+      "issuer": {
+        "user_id": "b36c2152-b075-44d6-9637-3c052709af83",
+        "username": "contractor",
+        "role": "contractor"
+      },
+      "secrecy_min_zone_size": 10,
+      "quantity": "zone_fit_at_reverberation_baseline_minus_equal_weight_zone_mean_db",
+      "zone_order": [
+        "front",
+        "center",
+        "rear",
+        "balcony"
+      ],
+      "application_groups": [
+        {
+          "code": "F",
+          "zones": [
+            "front"
+          ]
+        },
+        {
+          "code": "C",
+          "zones": [
+            "center"
+          ]
+        },
+        {
+          "code": "R",
+          "zones": [
+            "rear"
+          ]
+        },
+        {
+          "code": "B",
+          "zones": [
+            "balcony"
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "code": "F",
+          "source_codes": [
+            "F"
+          ],
+          "zones": [
+            "front"
+          ],
+          "mean_gap_db": 4.805433
+        },
+        {
+          "code": "C",
+          "source_codes": [
+            "C"
+          ],
+          "zones": [
+            "center"
+          ],
+          "mean_gap_db": 1.395178
+        },
+        {
+          "code": "R__B",
+          "source_codes": [
+            "R",
+            "B"
+          ],
+          "zones": [
+            "rear",
+            "balcony"
+          ],
+          "mean_gap_db": -3.100306
+        }
+      ],
+      "merge": {
+        "merged": true,
+        "requested_group_count": 4,
+        "issued_group_count": 3,
+        "partition": [
+          0,
+          1,
+          2,
+          2
+        ]
+      },
+      "privacy": {
+        "safe": true,
+        "merged": true,
+        "requested_group_count": 4,
+        "issued_group_count": 3,
+        "partition": [
+          0,
+          1,
+          2,
+          2
+        ],
+        "sensitive_zones": [
+          "rear",
+          "balcony"
+        ],
+        "identifiable_zones": [],
+        "history_table_nos": [],
+        "equation_rank": 3,
+        "candidates_evaluated": 15,
+        "withhold_reason": null
+      },
+      "table_sha256": "92b9f372d99aa9956e6c2198469cd6ce2fe0cbcd76b5a3a084ea767db37732a8"
+    }
+  ],
+  "withholds": [
+    {
+      "run": "W",
+      "response": {
+        "code": "table_release_withheld",
+        "detail": "Pooled tables can uniquely determine a sparse seat-zone gap even after merging every application group; no table number is issued.",
+        "request_id": "42c24b1622d049cd9db18349ab5451d4",
+        "details": {
+          "run_id": "2d4bc3b5-2789-474a-a4c7-d481b8463c51",
+          "secrecy_min_zone_size": 10,
+          "decision": {
+            "safe": false,
+            "merged": true,
+            "requested_group_count": 1,
+            "issued_group_count": 0,
+            "partition": [
+              0
+            ],
+            "sensitive_zones": [
+              "rear",
+              "balcony"
+            ],
+            "identifiable_zones": [
+              "rear",
+              "balcony"
+            ],
+            "history_table_nos": [
+              11,
+              12
+            ],
+            "equation_rank": 4,
+            "candidates_evaluated": 1,
+            "withhold_reason": "all_merges_still_expose_sparse_zone"
+          }
+        }
+      }
+    },
+    {
+      "run": "X",
+      "response": {
+        "code": "table_release_withheld",
+        "detail": "Pooled tables can uniquely determine a sparse seat-zone gap even after merging every application group; no table number is issued.",
+        "request_id": "2e9a4213c7054beeb2bb20f1ae393739",
+        "details": {
+          "run_id": "246ec10d-c24d-4eee-9e82-2988257ddffc",
+          "secrecy_min_zone_size": 10,
+          "decision": {
+            "safe": false,
+            "merged": true,
+            "requested_group_count": 1,
+            "issued_group_count": 0,
+            "partition": [
+              0
+            ],
+            "sensitive_zones": [
+              "rear",
+              "balcony"
+            ],
+            "identifiable_zones": [
+              "rear"
+            ],
+            "history_table_nos": [
+              13
+            ],
+            "equation_rank": 2,
+            "candidates_evaluated": 1,
+            "withhold_reason": "history_alone_exposes_sparse_zone"
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "checks_total": 66,
+    "checks_passed": 66,
+    "tables_issued": 13,
+    "withholds": 2
+  }
+}

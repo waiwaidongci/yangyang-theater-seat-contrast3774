@@ -35,3 +35,15 @@ def require(role: Role):
             raise Problem(403, "forbidden", f"Action requires role: {role}.")
         return user
     return check
+
+
+def require_roles(*roles: Role):
+    """Allow any of the listed roles (used to keep the contractor channel
+    separated from the original fit/observation reads)."""
+    allowed = set(roles)
+
+    def check(user=Depends(current_user)):
+        if user["role"] not in allowed:
+            raise Problem(403, "forbidden", f"Action requires one of roles: {', '.join(r.value for r in roles)}.")
+        return user
+    return check
